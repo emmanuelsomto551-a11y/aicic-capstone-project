@@ -1,0 +1,25 @@
+dataset,check,passed,details
+transactions,expected_row_count,True,Observed 3000; expected 3000
+transactions,required_columns,True,All required columns present
+transactions,no_missing_values,True,0 missing cells
+transactions,no_duplicate_rows,True,0 duplicate rows
+inventory,expected_row_count,True,Observed 600; expected 600
+inventory,required_columns,True,All required columns present
+inventory,no_missing_values,True,0 missing cells
+inventory,no_duplicate_rows,True,0 duplicate rows
+student_finance,expected_row_count,True,Observed 350; expected 350
+student_finance,required_columns,True,All required columns present
+student_finance,no_missing_values,True,0 missing cells
+student_finance,no_duplicate_rows,True,0 duplicate rows
+transactions,unique_transaction_ids,True,3000 unique IDs
+transactions,nonnegative_quantity_price_amount,True,"Quantity, UnitPrice and TotalAmount must be nonnegative"
+transactions,total_amount_equals_quantity_times_price,True,Checks TotalAmount = Quantity × UnitPrice
+inventory,unique_item_per_date,True,Each item should occur at most once per date
+inventory,nonnegative_stock_and_usage,True,"Stock, usage and unit cost must be nonnegative"
+inventory,stock_balance_with_restocking,True,StartingStock + RestockedQuantity - UsedQuantity = RemainingStock
+inventory,nonnegative_restock_quantity,True,RestockedQuantity must be nonnegative
+student_finance,unique_student_ids,True,350 unique IDs
+student_finance,balance_equals_fee_less_deposit,True,Balance = TotalFee - DepositPaid
+student_finance,deposit_within_total_fee,True,DepositPaid must be between zero and TotalFee
+student_finance,simulated_default_label_is_binary,True,Synthetic future outcome label; never use as a predictor
+inventory,synthetic_anomaly_label_is_binary,True,Evaluation-only simulation label; never use as an input feature

@@ -1,0 +1,12 @@
+{
+    "project": "AICIC Integrated Operations: Business Centre & Student Finance Intelligence System",
+    "phase": "Phase 1 \u2014 Data Sourcing, Simulation & Inspection",
+    "synthetic_data": true,
+    "record_counts": {
+        "transactions": 3000,
+        "inventory": 600,
+        "student_finance": 350
+    },
+    "validation_passed": 24,
+    "validation_failed": 0
+}
