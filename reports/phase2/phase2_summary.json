@@ -1,0 +1,134 @@
+{
+    "phase": "Phase 2 \u2014 Data Cleaning, Merging & Feature Engineering",
+    "synthetic_data_notice": "All metrics below are derived from Phase 1 synthetic demonstration datasets and assumed consumable conversion factors, not observed AICIC operational losses.",
+    "currency": "NGN",
+    "cleaning_reports": {
+        "transactions": {
+            "dataset": "transactions",
+            "initial_rows": 3000,
+            "final_rows": 3000,
+            "dropped_missing_critical": 0,
+            "dropped_invalid_numeric": 0,
+            "imputed_times": 0,
+            "exact_duplicates_removed": 0,
+            "duplicate_ids_removed": 0,
+            "repaired_total_amounts": 0
+        },
+        "inventory_logs": {
+            "dataset": "inventory_logs",
+            "initial_rows": 600,
+            "final_rows": 600,
+            "dropped_missing_critical": 0,
+            "dropped_invalid_numeric": 0,
+            "exact_duplicates_removed": 0,
+            "duplicate_item_date_removed": 0,
+            "repaired_remaining_stock": 0
+        },
+        "student_finance": {
+            "dataset": "student_finance",
+            "initial_rows": 350,
+            "final_rows": 350,
+            "dropped_missing_critical": 0,
+            "dropped_invalid_numeric": 0,
+            "exact_duplicates_removed": 0,
+            "duplicate_ids_removed": 0,
+            "repaired_balances": 0,
+            "missing_last_payment_dates": 0
+        }
+    },
+    "processed_outputs": {
+        "cleaned_transactions": {
+            "rows": 3000,
+            "cols": 14
+        },
+        "cleaned_inventory_logs": {
+            "rows": 600,
+            "cols": 9
+        },
+        "merged_daily_operations": {
+            "rows": 600,
+            "cols": 34
+        },
+        "cleaned_student_finance": {
+            "rows": 350,
+            "cols": 24
+        }
+    },
+    "reconciliation_highlights": {
+        "total_estimated_leakage_cost_ngn": 180800.0,
+        "zero_recorded_usage_flag_count": 4,
+        "max_defined_discrepancy_ratio": 33.0,
+        "unaccounted_by_item": [
+            {
+                "ItemID": "ITM-01",
+                "ItemName": "A4 Paper (Sheets)",
+                "Unit": "sheets",
+                "days": 120,
+                "recorded": 88403,
+                "used": 88639,
+                "unaccounted": 236,
+                "estimated_leakage_cost_ngn": 3540.0,
+                "max_defined_discrepancy_ratio": 1.0986547085201794,
+                "zero_recorded_usage_flags": 0
+            },
+            {
+                "ItemID": "ITM-02",
+                "ItemName": "Black Toner (Grams)",
+                "Unit": "grams",
+                "days": 120,
+                "recorded": 1035,
+                "used": 1313,
+                "unaccounted": 278,
+                "estimated_leakage_cost_ngn": 33360.0,
+                "max_defined_discrepancy_ratio": 5.842105263157895,
+                "zero_recorded_usage_flags": 0
+            },
+            {
+                "ItemID": "ITM-03",
+                "ItemName": "Colour Toner (Grams)",
+                "Unit": "grams",
+                "days": 120,
+                "recorded": 825,
+                "used": 1240,
+                "unaccounted": 415,
+                "estimated_leakage_cost_ngn": 62250.0,
+                "max_defined_discrepancy_ratio": 12.875,
+                "zero_recorded_usage_flags": 3
+            },
+            {
+                "ItemID": "ITM-04",
+                "ItemName": "Binding Covers & Rings",
+                "Unit": "sets",
+                "days": 120,
+                "recorded": 1956,
+                "used": 2263,
+                "unaccounted": 307,
+                "estimated_leakage_cost_ngn": 46050.0,
+                "max_defined_discrepancy_ratio": 4.9,
+                "zero_recorded_usage_flags": 0
+            },
+            {
+                "ItemID": "ITM-05",
+                "ItemName": "Lamination Pouches",
+                "Unit": "pouches",
+                "days": 120,
+                "recorded": 3388,
+                "used": 3833,
+                "unaccounted": 445,
+                "estimated_leakage_cost_ngn": 35600.0,
+                "max_defined_discrepancy_ratio": 33.0,
+                "zero_recorded_usage_flags": 1
+            }
+        ]
+    },
+    "student_finance_highlights": {
+        "target_column": "WillDefaultWithin30Days",
+        "target_definition": "Simulated 30-day forward payment default outcome (mapped from DefaultedWithin30Days)",
+        "will_default_within_30_days_rate": 0.30857142857142855,
+        "will_default_within_30_days_count": 108,
+        "currently_overdue_at_snapshot_count": 0,
+        "mean_deposit_ratio": 0.5108654115995116,
+        "min_days_until_due": 1,
+        "max_days_until_due": 45
+    }
+}
