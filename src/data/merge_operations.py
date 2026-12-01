@@ -127,7 +127,13 @@ def aggregate_daily_transactions(transactions_df: pd.DataFrame) -> pd.DataFrame:
 
 
 def compute_recorded_service_quantity(row: pd.Series) -> int:
-    """Map daily POS service volumes to the expected consumption for a given ItemID."""
+    """Map daily POS service volumes to the expected consumption for a given ItemID.
+
+    Note: int() daily truncation matches generate_datasets.py so rounding bias cancels
+    in UnaccountedUsage. Changing only one side to unrounded floats would introduce
+    ~NGN 16,460.40 of artificial toner leakage; update both together for continuous
+    real-world toner measurements.
+    """
     service_col_lookup = {
         "Printing (B&W)": "PrintingBWQty",
         "Printing (Color)": "PrintingColorQty",

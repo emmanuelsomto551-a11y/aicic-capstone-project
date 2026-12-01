@@ -54,12 +54,13 @@ def engineer_student_finance_features(
 
     if reference_date is not None:
         ref_dates = pd.Series(pd.Timestamp(reference_date).normalize(), index=df.index)
-    elif "ObservationDate" in df.columns and df["ObservationDate"].notna().any():
-        ref_dates = pd.to_datetime(df["ObservationDate"]).fillna(
-            pd.Timestamp.today().normalize()
-        )
+    elif "ObservationDate" in df.columns and df["ObservationDate"].notna().all():
+        ref_dates = pd.to_datetime(df["ObservationDate"])
     else:
-        ref_dates = pd.Series(pd.Timestamp.today().normalize(), index=df.index)
+        raise ValueError(
+            "Missing reference date: pass `reference_date` explicitly or provide "
+            "a non-null `ObservationDate` column to avoid silent date drift."
+        )
 
     df["ReferenceDate"] = ref_dates
     df["Balance"] = df["TotalFee"] - df["DepositPaid"]

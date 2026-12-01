@@ -69,6 +69,10 @@ def run_phase2() -> dict:
         .to_dict(orient="records")
     )
 
+    routine_mask = merged_ops["SyntheticAnomaly"] == 0 if "SyntheticAnomaly" in merged_ops.columns else pd.Series(True, index=merged_ops.index)
+    routine_cost = float(merged_ops.loc[routine_mask, "EstimatedLeakageCostNGN"].sum())
+    anomaly_cost = float(merged_ops.loc[~routine_mask, "EstimatedLeakageCostNGN"].sum())
+
     summary = {
         "phase": "Phase 2 — Data Cleaning, Merging & Feature Engineering",
         "synthetic_data_notice": (
@@ -88,7 +92,9 @@ def run_phase2() -> dict:
             "cleaned_student_finance": {"rows": int(len(featured_stu)), "cols": int(featured_stu.shape[1])},
         },
         "reconciliation_highlights": {
-            "total_estimated_leakage_cost_ngn": float(merged_ops["EstimatedLeakageCostNGN"].sum()),
+            "total_estimated_excess_cost_ngn": float(merged_ops["EstimatedLeakageCostNGN"].sum()),
+            "routine_variation_cost_ngn": routine_cost,
+            "injected_anomaly_cost_ngn": anomaly_cost,
             "zero_recorded_usage_flag_count": int(merged_ops["ZeroRecordedUsageFlag"].sum()),
             "max_defined_discrepancy_ratio": float(merged_ops["DiscrepancyRatio"].max()),
             "unaccounted_by_item": item_breakdown,
@@ -96,6 +102,7 @@ def run_phase2() -> dict:
         "student_finance_highlights": {
             "target_column": "WillDefaultWithin30Days",
             "target_definition": "Simulated 30-day forward payment default outcome (mapped from DefaultedWithin30Days)",
+            "total_paid_equals_deposit_paid": bool((featured_stu["TotalPaid"] == featured_stu["DepositPaid"]).all()) if "TotalPaid" in featured_stu.columns else None,
             "will_default_within_30_days_rate": float(featured_stu["WillDefaultWithin30Days"].mean()),
             "will_default_within_30_days_count": int(featured_stu["WillDefaultWithin30Days"].sum()),
             "currently_overdue_at_snapshot_count": int(featured_stu["IsCurrentlyOverdue"].sum()),

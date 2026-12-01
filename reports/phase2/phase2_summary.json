@@ -39,15 +39,15 @@
     "processed_outputs": {
         "cleaned_transactions": {
             "rows": 3000,
-            "cols": 14
+            "cols": 15
         },
         "cleaned_inventory_logs": {
             "rows": 600,
-            "cols": 9
+            "cols": 10
         },
         "merged_daily_operations": {
             "rows": 600,
-            "cols": 34
+            "cols": 35
         },
         "cleaned_student_finance": {
             "rows": 350,
@@ -55,7 +55,9 @@
         }
     },
     "reconciliation_highlights": {
-        "total_estimated_leakage_cost_ngn": 180800.0,
+        "total_estimated_excess_cost_ngn": 180800.0,
+        "routine_variation_cost_ngn": 95440.0,
+        "injected_anomaly_cost_ngn": 85360.0,
         "zero_recorded_usage_flag_count": 4,
         "max_defined_discrepancy_ratio": 33.0,
         "unaccounted_by_item": [
@@ -124,6 +126,7 @@
     "student_finance_highlights": {
         "target_column": "WillDefaultWithin30Days",
         "target_definition": "Simulated 30-day forward payment default outcome (mapped from DefaultedWithin30Days)",
+        "total_paid_equals_deposit_paid": true,
         "will_default_within_30_days_rate": 0.30857142857142855,
         "will_default_within_30_days_count": 108,
         "currently_overdue_at_snapshot_count": 0,

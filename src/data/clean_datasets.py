@@ -176,11 +176,12 @@ def clean_transactions(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
     cleaned = cleaned.drop_duplicates(subset=["TransactionID"], keep="first")
     id_dups_removed = before_id_dedup - len(cleaned)
 
-    # 5. Recompute/reconcile TotalAmount
+    # 5. Preserve mismatch signal before reconciling TotalAmount = Quantity * UnitPrice
     expected_total = cleaned["Quantity"] * cleaned["UnitPrice"]
     repaired_totals = int(
         (cleaned["TotalAmount"].isna() | ((cleaned["TotalAmount"] - expected_total).abs() > 0.01)).sum()
     )
+    cleaned["TotalAmountMismatch"] = (cleaned["TotalAmount"] - expected_total).fillna(0.0)
     cleaned["TotalAmount"] = expected_total
 
     cleaned["Quantity"] = cleaned["Quantity"].astype(int)
@@ -265,6 +266,7 @@ def clean_inventory_logs(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]
             | ((cleaned["RemainingStock"] - expected_remaining).abs() > 0.01)
         ).sum()
     )
+    cleaned["RemainingStockMismatch"] = (cleaned["RemainingStock"] - expected_remaining).fillna(0.0)
     cleaned["RemainingStock"] = expected_remaining
 
     cleaned = cleaned.sort_values(["Date", "ItemID"]).reset_index(drop=True)

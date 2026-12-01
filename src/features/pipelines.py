@@ -15,7 +15,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
-STUDENT_NUMERIC_FEATURES = [
+STUDENT_NUMERIC_FEATURES_FULL = [
     "TotalFee",
     "DepositPaid",
     "Balance",
@@ -30,8 +30,25 @@ STUDENT_NUMERIC_FEATURES = [
     "HasMadePayment",
 ]
 
+# Reduced feature set removes exact complement (DepositRatio = 1 - BalanceRatio),
+# binary duplicate HasPriorOverdue, and raw Balance/DepositPaid amounts.
+STUDENT_NUMERIC_FEATURES_REDUCED = [
+    "TotalFee",
+    "InstallmentsPaid",
+    "PreviousOverdueCount",
+    "BalanceRatio",
+    "DaysUntilDue",
+    "DaysSinceLastPayment",
+    "AvgInstallmentAmount",
+    "HasMadePayment",
+]
+
+# Backward-compatible default alias
+STUDENT_NUMERIC_FEATURES = STUDENT_NUMERIC_FEATURES_FULL
 STUDENT_CATEGORICAL_FEATURES = ["Course"]
 
+# Per-item normalized / NGN-weighted anomaly features (avoids mixing sheets, grams,
+# sets, and pouches on one raw UsedQuantity scale).
 ANOMALY_NUMERIC_FEATURES = [
     "UsedQuantity",
     "RecordedServiceQuantity",
@@ -44,8 +61,21 @@ ANOMALY_NUMERIC_FEATURES = [
     "StockTurnoverRatio",
 ]
 
+ANOMALY_NGN_FEATURES = [
+    "UnaccountedUsage",
+    "EstimatedLeakageCostNGN",
+    "DiscrepancyRatio",
+    "DiscrepancyPct",
+    "ZeroRecordedUsageFlag",
+    "CashRevenueShare",
+    "StockTurnoverRatio",
+]
+
 ANOMALY_CATEGORICAL_FEATURES = ["ItemID"]
 
+# Includes HasMadePayment alongside median imputation with add_indicator=True so
+# students with zero installments (missing DaysSinceLastPayment) are not merged
+# into the median borrower group.
 CLUSTERING_NUMERIC_FEATURES = [
     "DepositRatio",
     "BalanceRatio",
@@ -53,6 +83,7 @@ CLUSTERING_NUMERIC_FEATURES = [
     "PreviousOverdueCount",
     "AvgInstallmentAmount",
     "DaysSinceLastPayment",
+    "HasMadePayment",
 ]
 
 
@@ -61,12 +92,20 @@ class StudentFeatureTransformer(BaseEstimator, TransformerMixin):
 
     Accepts a DataFrame containing raw student columns (TotalFee, DepositPaid,
     InstallmentsPaid, PreviousOverdueCount, DueDate, LastPaymentDate, Course,
-    and optional ReferenceDate/ObservationDate) and outputs the exact leak-free
-    predictor columns expected by `build_student_overdue_preprocessor()`.
+    and ReferenceDate/ObservationDate when `reference_date` is not passed) and
+    outputs the exact leak-free predictor columns expected by
+    `build_student_overdue_preprocessor()`.
     """
 
-    def __init__(self, reference_date: str | None = None) -> None:
+    def __init__(
+        self,
+        reference_date: str | None = None,
+        feature_set: str = "full",
+        include_days_until_due: bool = True,
+    ) -> None:
         self.reference_date = reference_date
+        self.feature_set = feature_set
+        self.include_days_until_due = include_days_until_due
 
     def fit(self, X: pd.DataFrame, y=None):
         return self
@@ -78,12 +117,15 @@ class StudentFeatureTransformer(BaseEstimator, TransformerMixin):
 
         if self.reference_date is not None:
             ref_dates = pd.Series(pd.Timestamp(self.reference_date).normalize(), index=df.index)
-        elif "ReferenceDate" in df.columns and df["ReferenceDate"].notna().any():
+        elif "ReferenceDate" in df.columns and df["ReferenceDate"].notna().all():
             ref_dates = pd.to_datetime(df["ReferenceDate"])
-        elif "ObservationDate" in df.columns and df["ObservationDate"].notna().any():
+        elif "ObservationDate" in df.columns and df["ObservationDate"].notna().all():
             ref_dates = pd.to_datetime(df["ObservationDate"])
         else:
-            ref_dates = pd.Series(pd.Timestamp.today().normalize(), index=df.index)
+            raise ValueError(
+                "Missing reference date: pass `reference_date` explicitly (e.g. from API "
+                "date.today().isoformat()) or provide non-null ObservationDate/ReferenceDate."
+            )
 
         balance = df["TotalFee"] - df["DepositPaid"]
         out = pd.DataFrame(index=df.index)
@@ -106,14 +148,43 @@ class StudentFeatureTransformer(BaseEstimator, TransformerMixin):
         out["HasPriorOverdue"] = (df["PreviousOverdueCount"] > 0).astype(float)
         out["HasMadePayment"] = (df["InstallmentsPaid"] > 0).astype(float)
         out["Course"] = df["Course"].astype(str)
-        return out[STUDENT_NUMERIC_FEATURES + STUDENT_CATEGORICAL_FEATURES]
+
+        num_cols = get_student_numeric_features(
+            feature_set=self.feature_set,
+            include_days_until_due=self.include_days_until_due,
+        )
+        return out[num_cols + STUDENT_CATEGORICAL_FEATURES]
 
 
-def build_student_overdue_preprocessor() -> ColumnTransformer:
-    """Build ColumnTransformer for Student Finance overdue classification."""
+def get_student_numeric_features(
+    feature_set: str = "full",
+    include_days_until_due: bool = True,
+) -> list[str]:
+    """Return configured numeric feature list (`full` or `reduced`, optional DaysUntilDue)."""
+    if feature_set == "full":
+        cols = list(STUDENT_NUMERIC_FEATURES_FULL)
+    elif feature_set == "reduced":
+        cols = list(STUDENT_NUMERIC_FEATURES_REDUCED)
+    else:
+        raise ValueError(f"Unknown feature_set: {feature_set!r}. Expected 'full' or 'reduced'.")
+
+    if not include_days_until_due:
+        cols = [c for c in cols if c != "DaysUntilDue"]
+    return cols
+
+
+def build_student_overdue_preprocessor(
+    feature_set: str = "full",
+    include_days_until_due: bool = True,
+) -> ColumnTransformer:
+    """Build ColumnTransformer for Student Finance 30-day default classification."""
+    numeric_cols = get_student_numeric_features(
+        feature_set=feature_set,
+        include_days_until_due=include_days_until_due,
+    )
     numeric_transformer = Pipeline(
         steps=[
-            ("imputer", SimpleImputer(strategy="median")),
+            ("imputer", SimpleImputer(strategy="median", add_indicator=True)),
             ("scaler", StandardScaler()),
         ]
     )
@@ -125,7 +196,7 @@ def build_student_overdue_preprocessor() -> ColumnTransformer:
     )
     return ColumnTransformer(
         transformers=[
-            ("num", numeric_transformer, STUDENT_NUMERIC_FEATURES),
+            ("num", numeric_transformer, numeric_cols),
             ("cat", categorical_transformer, STUDENT_CATEGORICAL_FEATURES),
         ],
         remainder="drop",
@@ -134,21 +205,37 @@ def build_student_overdue_preprocessor() -> ColumnTransformer:
 
 def build_student_full_preprocessing_pipeline(
     reference_date: str | None = None,
+    feature_set: str = "full",
+    include_days_until_due: bool = True,
 ) -> Pipeline:
     """Bundle custom StudentFeatureTransformer and ColumnTransformer into one Pipeline."""
     return Pipeline(
         steps=[
-            ("feature_engineering", StudentFeatureTransformer(reference_date=reference_date)),
-            ("column_transformer", build_student_overdue_preprocessor()),
+            (
+                "feature_engineering",
+                StudentFeatureTransformer(
+                    reference_date=reference_date,
+                    feature_set=feature_set,
+                    include_days_until_due=include_days_until_due,
+                ),
+            ),
+            (
+                "column_transformer",
+                build_student_overdue_preprocessor(
+                    feature_set=feature_set,
+                    include_days_until_due=include_days_until_due,
+                ),
+            ),
         ]
     )
 
 
-def build_anomaly_preprocessor() -> ColumnTransformer:
-    """Build ColumnTransformer for Business Centre inventory anomaly detection."""
+def build_anomaly_preprocessor(use_ngn_features: bool = False) -> ColumnTransformer:
+    """Build ColumnTransformer for Business Centre item-day inventory anomaly detection."""
+    numeric_cols = ANOMALY_NGN_FEATURES if use_ngn_features else ANOMALY_NUMERIC_FEATURES
     numeric_transformer = Pipeline(
         steps=[
-            ("imputer", SimpleImputer(strategy="median")),
+            ("imputer", SimpleImputer(strategy="median", add_indicator=True)),
             ("scaler", StandardScaler()),
         ]
     )
@@ -160,7 +247,7 @@ def build_anomaly_preprocessor() -> ColumnTransformer:
     )
     return ColumnTransformer(
         transformers=[
-            ("num", numeric_transformer, ANOMALY_NUMERIC_FEATURES),
+            ("num", numeric_transformer, numeric_cols),
             ("cat", categorical_transformer, ANOMALY_CATEGORICAL_FEATURES),
         ],
         remainder="drop",
@@ -171,7 +258,7 @@ def build_student_clustering_preprocessor() -> ColumnTransformer:
     """Build ColumnTransformer for Student Finance payment-behavior clustering."""
     numeric_transformer = Pipeline(
         steps=[
-            ("imputer", SimpleImputer(strategy="median")),
+            ("imputer", SimpleImputer(strategy="median", add_indicator=True)),
             ("scaler", StandardScaler()),
         ]
     )

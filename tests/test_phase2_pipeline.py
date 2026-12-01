@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 from pathlib import Path
 import sys
 import unittest
@@ -22,6 +23,7 @@ from src.data.clean_datasets import (
 from src.data.merge_operations import merge_transactions_and_inventory
 from src.features.engineer_features import engineer_student_finance_features
 from src.features.pipelines import (
+    StudentFeatureTransformer,
     build_anomaly_preprocessor,
     build_student_clustering_preprocessor,
     build_student_full_preprocessing_pipeline,
@@ -29,7 +31,16 @@ from src.features.pipelines import (
 
 
 class TestPhase2Pipeline(unittest.TestCase):
-    def test_clean_transactions_handles_dirty_rows(self) -> None:
+    def test_generate_datasets_import_has_no_side_effect(self) -> None:
+        raw_tx_path = PROJECT_ROOT / "data" / "raw" / "transactions.csv"
+        mtime_before = raw_tx_path.stat().st_mtime_ns
+        mod = importlib.import_module("src.data.generate_datasets")
+        importlib.reload(mod)
+        mtime_after = raw_tx_path.stat().st_mtime_ns
+        self.assertEqual(mtime_before, mtime_after)
+        self.assertTrue(callable(getattr(mod, "main", None)))
+
+    def test_clean_transactions_and_inventory_preserve_mismatches(self) -> None:
         dirty = pd.DataFrame(
             [
                 {
@@ -83,7 +94,28 @@ class TestPhase2Pipeline(unittest.TestCase):
         self.assertEqual(cleaned.loc[0, "ServiceType"], "Printing (B&W)")
         self.assertEqual(cleaned.loc[0, "PaymentMethod"], "Cash")
         self.assertEqual(cleaned.loc[0, "TotalAmount"], 500)
+        self.assertAlmostEqual(cleaned.loc[0, "TotalAmountMismatch"], 499.0)
+        self.assertAlmostEqual(cleaned.loc[1, "TotalAmountMismatch"], 0.0)
         self.assertEqual(cleaned.loc[1, "PaymentMethod"], "Transfer")
+
+        dirty_inv = pd.DataFrame(
+            [
+                {
+                    "Date": "2026-01-05",
+                    "ItemID": "ITM-01",
+                    "ItemName": "A4 Paper (Sheets)",
+                    "StartingStock": 1000,
+                    "UsedQuantity": 100,
+                    "RemainingStock": 880,  # 20 sheets discrepancy vs expected 900
+                    "UnitCost": 15.0,
+                    "RestockedQuantity": 0,
+                }
+            ]
+        )
+        cleaned_inv, inv_rep = clean_inventory_logs(dirty_inv)
+        self.assertEqual(inv_rep["repaired_remaining_stock"], 1)
+        self.assertEqual(cleaned_inv.loc[0, "RemainingStock"], 900)
+        self.assertAlmostEqual(cleaned_inv.loc[0, "RemainingStockMismatch"], -20.0)
 
     def test_merge_handles_zero_recorded_quantity(self) -> None:
         tx = pd.DataFrame(
@@ -144,6 +176,32 @@ class TestPhase2Pipeline(unittest.TestCase):
         self.assertEqual(row_lam["ZeroRecordedUsageFlag"], 1)
         self.assertTrue(np.isnan(row_lam["DiscrepancyRatio"]))
 
+    def test_missing_reference_date_raises_value_error(self) -> None:
+        raw_no_obs = pd.DataFrame(
+            [
+                {
+                    "StudentID": "STU-1",
+                    "Name": "Test Student",
+                    "Course": "Cybersecurity",
+                    "TotalFee": 100000,
+                    "DepositPaid": 50000,
+                    "Balance": 50000,
+                    "DueDate": "2026-06-01",
+                    "LastPaymentDate": "2026-05-01",
+                    "InstallmentsPaid": 1,
+                    "PreviousOverdueCount": 0,
+                    "AccessEligible": "Yes",
+                }
+            ]
+        )
+        cleaned, _ = clean_student_finance(raw_no_obs)
+        with self.assertRaises(ValueError):
+            engineer_student_finance_features(cleaned)
+
+        transformer = StudentFeatureTransformer()
+        with self.assertRaises(ValueError):
+            transformer.transform(cleaned)
+
     def test_student_finance_real_data_overdue_rule(self) -> None:
         raw = pd.DataFrame(
             [
@@ -193,12 +251,13 @@ class TestPhase2Pipeline(unittest.TestCase):
 
         self.assertEqual(len(merged), 600)
         self.assertEqual(len(stu), 350)
+        self.assertIn("RemainingStockMismatch", merged.columns)
         self.assertEqual(int(merged["ZeroRecordedUsageFlag"].sum()), 4)
         self.assertEqual(int(merged["DiscrepancyRatio"].isna().sum()), 4)
         self.assertIn("WillDefaultWithin30Days", stu.columns)
         self.assertIn("IsCurrentlyOverdue", stu.columns)
 
-        # Verify leak-free train/test preprocessing fit on Student Finance
+        # Verify leak-free train/test preprocessing fit on Student Finance (full & reduced sets)
         raw_stu = pd.read_csv(PROJECT_ROOT / "data" / "raw" / "student_finance.csv")
         X_train, X_test, y_train, y_test = train_test_split(
             raw_stu.drop(columns=["DefaultedWithin30Days"]),
@@ -207,24 +266,34 @@ class TestPhase2Pipeline(unittest.TestCase):
             stratify=raw_stu["DefaultedWithin30Days"],
             random_state=42,
         )
-        full_pipe = build_student_full_preprocessing_pipeline()
-        X_train_t = full_pipe.fit_transform(X_train, y_train)
-        X_test_t = full_pipe.transform(X_test)
-        self.assertEqual(X_train_t.shape[0], len(X_train))
-        self.assertEqual(X_test_t.shape[0], len(X_test))
-        self.assertEqual(X_train_t.shape[1], X_test_t.shape[1])
-        self.assertFalse(np.isnan(X_train_t).any())
-        self.assertFalse(np.isnan(X_test_t).any())
+        for fs in ("full", "reduced"):
+            for inc_due in (True, False):
+                pipe = build_student_full_preprocessing_pipeline(
+                    feature_set=fs, include_days_until_due=inc_due
+                )
+                Xt_tr = pipe.fit_transform(X_train, y_train)
+                Xt_te = pipe.transform(X_test)
+                self.assertEqual(Xt_tr.shape[0], len(X_train))
+                self.assertEqual(Xt_te.shape[0], len(X_test))
+                self.assertEqual(Xt_tr.shape[1], Xt_te.shape[1])
+                self.assertFalse(np.isnan(Xt_tr).any())
+                self.assertFalse(np.isnan(Xt_te).any())
 
-        # Anomaly preprocessor must impute the 4 undefined-ratio rows cleanly
-        anom_prep = build_anomaly_preprocessor()
+        # Anomaly preprocessor (9 numeric + 5 one-hot ItemID + missing indicator for DiscrepancyRatio)
+        anom_prep = build_anomaly_preprocessor(use_ngn_features=False)
         X_anom = anom_prep.fit_transform(merged)
         self.assertEqual(X_anom.shape[0], 600)
         self.assertFalse(np.isnan(X_anom).any())
 
+        anom_ngn_prep = build_anomaly_preprocessor(use_ngn_features=True)
+        X_anom_ngn = anom_ngn_prep.fit_transform(merged)
+        self.assertEqual(X_anom_ngn.shape[0], 600)
+        self.assertFalse(np.isnan(X_anom_ngn).any())
+
+        # Clustering preprocessor includes HasMadePayment and add_indicator=True
         clust_prep = build_student_clustering_preprocessor()
         X_clust = clust_prep.fit_transform(stu)
-        self.assertEqual(X_clust.shape[0], 350)
+        self.assertEqual(X_clust.shape, (350, 7))
         self.assertFalse(np.isnan(X_clust).any())
 
 
