@@ -1,0 +1,366 @@
+{
+    "phase": "Phase 3 \u2014 Exploratory Data Analysis & Visualization",
+    "synthetic_data_notice": "All EDA findings and charts reflect Phase 1\u20132 synthetic demonstration datasets and assumed conversion factors, not observed AICIC operational performance.",
+    "currency": "NGN",
+    "business_centre_highlights": {
+        "total_revenue_ngn": 6627430.0,
+        "operating_days": 120,
+        "mean_daily_revenue_ngn": 55228.583333333336,
+        "top_service_by_revenue": "Printing (Color)",
+        "top_service_revenue_ngn": 2214600.0,
+        "top_service_share_pct": 33.41566791350493,
+        "peak_operating_hour": 8,
+        "peak_hour_transactions": 369,
+        "hourly_uniform_test": {
+            "chi2": 6.588,
+            "p": 0.5816640272256198
+        },
+        "highest_revenue_weekday": "Friday",
+        "highest_weekday_total_revenue_ngn": 1162540.0,
+        "weekday_tests": {
+            "kruskal_h": 5.2990863885435555,
+            "kruskal_p": 0.38047977578017744,
+            "anova_f": 0.7960793564898454,
+            "anova_p": 0.5546747816472517
+        },
+        "cash_vs_transfer": [
+            {
+                "PaymentMethod": "Cash",
+                "Transactions": 1503,
+                "TotalRevenue": 3338270,
+                "AvgTicketNGN": 2221.0711909514303,
+                "RevenueSharePct": 50.3705056107722
+            },
+            {
+                "PaymentMethod": "Transfer",
+                "Transactions": 1497,
+                "TotalRevenue": 3289160,
+                "AvgTicketNGN": 2197.1676686706746,
+                "RevenueSharePct": 49.6294943892278
+            }
+        ],
+        "cash_share_leakage_pearson_r": -0.018376353508073488,
+        "cash_share_leakage_spearman_rho": 0.10060357329331092,
+        "cash_share_normal_days_pearson_r": 0.15489765223237356,
+        "cash_band_normal_summary": [
+            {
+                "CashBand": "Low Cash (<45%)",
+                "NormalDays": 39,
+                "MeanLeakageNGN": 790.8974358974359,
+                "MedianLeakageNGN": 775.0
+            },
+            {
+                "CashBand": "Balanced (45-55%)",
+                "NormalDays": 31,
+                "MeanLeakageNGN": 783.3870967741935,
+                "MedianLeakageNGN": 800.0
+            },
+            {
+                "CashBand": "High Cash (>55%)",
+                "NormalDays": 39,
+                "MeanLeakageNGN": 861.4102564102565,
+                "MedianLeakageNGN": 870.0
+            }
+        ],
+        "toner_truncation_audit": {
+            "itm02_exact_grams": 1096.1200000000001,
+            "itm02_daily_int_grams": 1035,
+            "itm02_truncation_diff_ngn": 7334.400000000014,
+            "itm03_exact_grams": 885.8399999999999,
+            "itm03_daily_int_grams": 825,
+            "itm03_truncation_diff_ngn": 9125.999999999987,
+            "total_truncation_diff_ngn": 16460.4,
+            "normal_unaccounted_min": 0,
+            "normal_unaccounted_max": 3,
+            "normal_outside_0_to_3_count": 0,
+            "explanation": "Both generate_datasets.py and merge_operations.py apply int() daily truncation to expected toner usage. Normal-day UnaccountedUsage remains strictly within [0, 3], showing truncation cancels; changing only one side would create ~NGN 16,460.40 of bias."
+        },
+        "anomaly_cost_split": {
+            "routine_variation_rows": 588,
+            "routine_variation_cost_ngn": 95440.0,
+            "injected_anomaly_rows": 12,
+            "injected_anomaly_cost_ngn": 85360.0,
+            "total_excess_cost_ngn": 180800.0
+        },
+        "total_simulated_excess_cost_ngn": 180800.0
+    },
+    "student_finance_highlights": {
+        "overall_30d_default_rate": 0.30857142857142855,
+        "definitional_window_note": "Target WillDefaultWithin30Days is 0 by definition when DaysUntilDue > 30 (0/116). Behavioral drivers are therefore also evaluated on the n=234 due<=30d cohort.",
+        "oracle_ceiling": {
+            "oracle_auc_all_350": 0.8089990817263544,
+            "oracle_auc_due_30d": 0.6331569664902998
+        },
+        "all_students_tests": {
+            "course_chi2": 5.74077020244211,
+            "course_p": 0.33226578077915164,
+            "deposit_band_chi2": 2.095897039560977,
+            "deposit_band_p": 0.5527432660659026,
+            "deposit_ratio_pointbiserial_r": -0.0904217427215767,
+            "deposit_ratio_pointbiserial_p": 0.091210625766583,
+            "prior_overdue_chi2": 9.921813099825279,
+            "prior_overdue_p": 0.04176552774846497
+        },
+        "course_summary_all": [
+            {
+                "Course": "Web Development",
+                "Students": 60,
+                "DefaultCount": 23,
+                "DefaultRate": 0.38333333333333336,
+                "MeanBalanceNGN": 73603.03333333334,
+                "MeanDepositRatio": 0.44882132193732194
+            },
+            {
+                "Course": "UI/UX Design",
+                "Students": 62,
+                "DefaultCount": 23,
+                "DefaultRate": 0.3709677419354839,
+                "MeanBalanceNGN": 66255.32258064517,
+                "MeanDepositRatio": 0.5219279735318445
+            },
+            {
+                "Course": "Software Engineering",
+                "Students": 55,
+                "DefaultCount": 18,
+                "DefaultRate": 0.32727272727272727,
+                "MeanBalanceNGN": 62882.92727272727,
+                "MeanDepositRatio": 0.528311773892774
+            },
+            {
+                "Course": "Data Analytics",
+                "Students": 60,
+                "DefaultCount": 17,
+                "DefaultRate": 0.2833333333333333,
+                "MeanBalanceNGN": 56825.75,
+                "MeanDepositRatio": 0.6005714273504273
+            },
+            {
+                "Course": "AI & Machine Learning",
+                "Students": 54,
+                "DefaultCount": 14,
+                "DefaultRate": 0.25925925925925924,
+                "MeanBalanceNGN": 69816.68518518518,
+                "MeanDepositRatio": 0.4831217735042735
+            },
+            {
+                "Course": "Cybersecurity",
+                "Students": 59,
+                "DefaultCount": 13,
+                "DefaultRate": 0.22033898305084745,
+                "MeanBalanceNGN": 69922.69491525424,
+                "MeanDepositRatio": 0.4802384984789222
+            }
+        ],
+        "deposit_band_summary_all": [
+            {
+                "DepositBand": "0-25%",
+                "Students": 89,
+                "DefaultCount": 32,
+                "DefaultRate": 0.3595505617977528,
+                "MeanBalanceNGN": 117876.57303370787
+            },
+            {
+                "DepositBand": "25-50%",
+                "Students": 84,
+                "DefaultCount": 27,
+                "DefaultRate": 0.32142857142857145,
+                "MeanBalanceNGN": 85342.45238095238
+            },
+            {
+                "DepositBand": "50-75%",
+                "Students": 83,
+                "DefaultCount": 24,
+                "DefaultRate": 0.2891566265060241,
+                "MeanBalanceNGN": 50336.048192771086
+            },
+            {
+                "DepositBand": "75-100%",
+                "Students": 94,
+                "DefaultCount": 25,
+                "DefaultRate": 0.26595744680851063,
+                "MeanBalanceNGN": 15425.372340425532
+            }
+        ],
+        "prior_overdue_summary_all": [
+            {
+                "PreviousOverdueCount": 0,
+                "Students": 154,
+                "DefaultCount": 35,
+                "DefaultRate": 0.22727272727272727
+            },
+            {
+                "PreviousOverdueCount": 1,
+                "Students": 84,
+                "DefaultCount": 28,
+                "DefaultRate": 0.3333333333333333
+            },
+            {
+                "PreviousOverdueCount": 2,
+                "Students": 66,
+                "DefaultCount": 26,
+                "DefaultRate": 0.3939393939393939
+            },
+            {
+                "PreviousOverdueCount": 3,
+                "Students": 27,
+                "DefaultCount": 12,
+                "DefaultRate": 0.4444444444444444
+            },
+            {
+                "PreviousOverdueCount": 4,
+                "Students": 19,
+                "DefaultCount": 7,
+                "DefaultRate": 0.3684210526315789
+            }
+        ],
+        "due_window_summary": [
+            {
+                "DueWindow": "Beyond 30 Days (>30d)",
+                "Students": 116,
+                "DefaultCount": 0,
+                "DefaultRate": 0.0
+            },
+            {
+                "DueWindow": "Within 30 Days (<=30d)",
+                "Students": 234,
+                "DefaultCount": 108,
+                "DefaultRate": 0.46153846153846156
+            }
+        ],
+        "due_within_30d_cohort": {
+            "n": 234,
+            "default_count": 108,
+            "default_rate": 0.46153846153846156,
+            "tests": {
+                "course_chi2": 3.200040808285491,
+                "course_p": 0.6691766302552137,
+                "deposit_band_chi2": 1.8060225078344145,
+                "deposit_band_p": 0.6136252483184883,
+                "deposit_ratio_pointbiserial_r": -0.09805410370662272,
+                "deposit_ratio_pointbiserial_p": 0.1347805537262861,
+                "prior_overdue_chi2": 13.319061072501967,
+                "prior_overdue_p": 0.009817587665166284
+            },
+            "course_summary": [
+                {
+                    "Course": "Web Development",
+                    "Students": 42,
+                    "DefaultCount": 23,
+                    "DefaultRate": 0.5476190476190477,
+                    "MeanBalanceNGN": 76240.73809523809,
+                    "MeanDepositRatio": 0.4295973585673586
+                },
+                {
+                    "Course": "UI/UX Design",
+                    "Students": 47,
+                    "DefaultCount": 23,
+                    "DefaultRate": 0.48936170212765956,
+                    "MeanBalanceNGN": 65983.82978723405,
+                    "MeanDepositRatio": 0.5217475831969448
+                },
+                {
+                    "Course": "Data Analytics",
+                    "Students": 35,
+                    "DefaultCount": 17,
+                    "DefaultRate": 0.4857142857142857,
+                    "MeanBalanceNGN": 58641.25714285715,
+                    "MeanDepositRatio": 0.5796638925518925
+                },
+                {
+                    "Course": "AI & Machine Learning",
+                    "Students": 32,
+                    "DefaultCount": 14,
+                    "DefaultRate": 0.4375,
+                    "MeanBalanceNGN": 65437.9375,
+                    "MeanDepositRatio": 0.48762891292735044
+                },
+                {
+                    "Course": "Software Engineering",
+                    "Students": 42,
+                    "DefaultCount": 18,
+                    "DefaultRate": 0.42857142857142855,
+                    "MeanBalanceNGN": 65851.88095238095,
+                    "MeanDepositRatio": 0.4997130453805454
+                },
+                {
+                    "Course": "Cybersecurity",
+                    "Students": 36,
+                    "DefaultCount": 13,
+                    "DefaultRate": 0.3611111111111111,
+                    "MeanBalanceNGN": 66381.25,
+                    "MeanDepositRatio": 0.49994950854700854
+                }
+            ],
+            "deposit_band_summary": [
+                {
+                    "DepositBand": "0-25%",
+                    "Students": 61,
+                    "DefaultCount": 32,
+                    "DefaultRate": 0.5245901639344263,
+                    "MeanBalanceNGN": 116497.85245901639
+                },
+                {
+                    "DepositBand": "25-50%",
+                    "Students": 57,
+                    "DefaultCount": 27,
+                    "DefaultRate": 0.47368421052631576,
+                    "MeanBalanceNGN": 83050.43859649122
+                },
+                {
+                    "DepositBand": "50-75%",
+                    "Students": 55,
+                    "DefaultCount": 24,
+                    "DefaultRate": 0.43636363636363634,
+                    "MeanBalanceNGN": 49863.58181818182
+                },
+                {
+                    "DepositBand": "75-100%",
+                    "Students": 61,
+                    "DefaultCount": 25,
+                    "DefaultRate": 0.4098360655737705,
+                    "MeanBalanceNGN": 16763.475409836065
+                }
+            ],
+            "prior_overdue_summary": [
+                {
+                    "PreviousOverdueCount": 0,
+                    "Students": 103,
+                    "DefaultCount": 35,
+                    "DefaultRate": 0.33980582524271846
+                },
+                {
+                    "PreviousOverdueCount": 1,
+                    "Students": 55,
+                    "DefaultCount": 28,
+                    "DefaultRate": 0.509090909090909
+                },
+                {
+                    "PreviousOverdueCount": 2,
+                    "Students": 48,
+                    "DefaultCount": 26,
+                    "DefaultRate": 0.5416666666666666
+                },
+                {
+                    "PreviousOverdueCount": 3,
+                    "Students": 17,
+                    "DefaultCount": 12,
+                    "DefaultRate": 0.7058823529411765
+                },
+                {
+                    "PreviousOverdueCount": 4,
+                    "Students": 11,
+                    "DefaultCount": 7,
+                    "DefaultRate": 0.6363636363636364
+                }
+            ]
+        }
+    },
+    "charts_generated": [
+        "charts/daily_revenue_trends.png",
+        "charts/peak_operating_hours.png",
+        "charts/inventory_discrepancy_anomalies.png",
+        "charts/cash_share_vs_discrepancy.png",
+        "charts/student_finance_balance_and_courses.png",
+        "charts/student_deposit_vs_default_risk.png"
+    ]
+}
