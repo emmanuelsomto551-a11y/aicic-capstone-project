@@ -43,6 +43,12 @@ STUDENT_NUMERIC_FEATURES_REDUCED = [
     "HasMadePayment",
 ]
 
+# Lightweight 2-feature set aligned with the empirical risk formula
+STUDENT_NUMERIC_FEATURES_TWO_FEATURE = [
+    "PreviousOverdueCount",
+    "BalanceRatio",
+]
+
 # Backward-compatible default alias
 STUDENT_NUMERIC_FEATURES = STUDENT_NUMERIC_FEATURES_FULL
 STUDENT_CATEGORICAL_FEATURES = ["Course"]
@@ -75,9 +81,9 @@ ANOMALY_CATEGORICAL_FEATURES = ["ItemID"]
 
 # Includes HasMadePayment alongside median imputation with add_indicator=True so
 # students with zero installments (missing DaysSinceLastPayment) are not merged
-# into the median borrower group.
+# into the median borrower group. DepositRatio is excluded to avoid double-weighting
+# the exact complement of BalanceRatio (DepositRatio = 1 - BalanceRatio).
 CLUSTERING_NUMERIC_FEATURES = [
-    "DepositRatio",
     "BalanceRatio",
     "InstallmentsPaid",
     "PreviousOverdueCount",
@@ -153,6 +159,8 @@ class StudentFeatureTransformer(BaseEstimator, TransformerMixin):
             feature_set=self.feature_set,
             include_days_until_due=self.include_days_until_due,
         )
+        if self.feature_set == "two_feature":
+            return out[num_cols]
         return out[num_cols + STUDENT_CATEGORICAL_FEATURES]
 
 
@@ -160,13 +168,17 @@ def get_student_numeric_features(
     feature_set: str = "full",
     include_days_until_due: bool = True,
 ) -> list[str]:
-    """Return configured numeric feature list (`full` or `reduced`, optional DaysUntilDue)."""
+    """Return configured numeric feature list (`full`, `reduced`, or `two_feature`)."""
     if feature_set == "full":
         cols = list(STUDENT_NUMERIC_FEATURES_FULL)
     elif feature_set == "reduced":
         cols = list(STUDENT_NUMERIC_FEATURES_REDUCED)
+    elif feature_set == "two_feature":
+        cols = list(STUDENT_NUMERIC_FEATURES_TWO_FEATURE)
     else:
-        raise ValueError(f"Unknown feature_set: {feature_set!r}. Expected 'full' or 'reduced'.")
+        raise ValueError(
+            f"Unknown feature_set: {feature_set!r}. Expected 'full', 'reduced', or 'two_feature'."
+        )
 
     if not include_days_until_due:
         cols = [c for c in cols if c != "DaysUntilDue"]
@@ -188,17 +200,18 @@ def build_student_overdue_preprocessor(
             ("scaler", StandardScaler()),
         ]
     )
-    categorical_transformer = Pipeline(
-        steps=[
-            ("imputer", SimpleImputer(strategy="most_frequent")),
-            ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
-        ]
-    )
+    transformers = [("num", numeric_transformer, numeric_cols)]
+    if feature_set != "two_feature":
+        categorical_transformer = Pipeline(
+            steps=[
+                ("imputer", SimpleImputer(strategy="most_frequent")),
+                ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+            ]
+        )
+        transformers.append(("cat", categorical_transformer, STUDENT_CATEGORICAL_FEATURES))
+
     return ColumnTransformer(
-        transformers=[
-            ("num", numeric_transformer, numeric_cols),
-            ("cat", categorical_transformer, STUDENT_CATEGORICAL_FEATURES),
-        ],
+        transformers=transformers,
         remainder="drop",
     )
 

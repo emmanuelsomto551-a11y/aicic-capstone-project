@@ -1,0 +1,13 @@
+Rank,Date,ItemID,ItemName,Unit,RecordedServiceQuantity,UsedQuantity,UnaccountedUsage,EstimatedLeakageCostNGN,AnomalyScore,SyntheticAnomaly_evaluation_only
+1,2026-02-02,ITM-03,Colour Toner (Grams),grams,8,103,95,14250.0,0.8168966646888264,1
+2,2026-03-20,ITM-02,Black Toner (Grams),grams,19,111,92,11040.0,0.8077367224457986,1
+3,2026-01-19,ITM-04,Binding Covers & Rings,sets,20,98,78,11700.0,0.7947265516559561,1
+4,2026-01-27,ITM-05,Lamination Pouches,pouches,36,111,75,6000.0,0.7798126343710793,1
+5,2026-01-17,ITM-03,Colour Toner (Grams),grams,6,74,68,10200.0,0.7784069413646425,1
+6,2026-05-14,ITM-03,Colour Toner (Grams),grams,7,61,54,8100.0,0.7603719090489717,1
+7,2026-03-11,ITM-05,Lamination Pouches,pouches,2,66,64,5120.0,0.7588200773911111,1
+8,2026-04-20,ITM-05,Lamination Pouches,pouches,18,66,48,3840.0,0.7532709556901364,1
+9,2026-03-20,ITM-05,Lamination Pouches,pouches,48,103,55,4400.0,0.7511777629881154,1
+10,2026-02-19,ITM-04,Binding Covers & Rings,sets,14,50,36,5400.0,0.7405049417512045,1
+11,2026-01-08,ITM-03,Colour Toner (Grams),grams,13,44,31,4650.0,0.7274506415551251,1
+12,2026-03-25,ITM-01,A4 Paper (Sheets),sheets,446,490,44,660.0,0.7218480619372751,1

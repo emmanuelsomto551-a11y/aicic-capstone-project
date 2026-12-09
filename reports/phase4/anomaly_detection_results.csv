@@ -1,0 +1,8 @@
+method,features,contamination,note,tp,fp,fn,tn,n_flagged,precision,recall,f1,pr_auc,roc_auc,precision_at_k,tp_std,fp_std,fn_std,tn_std,n_flagged_std,precision_std,recall_std,f1_std,pr_auc_std,roc_auc_std,precision_at_k_std
+Rule: UnaccountedUsage > 3,UnaccountedUsage,,native units,12.0,0.0,0.0,588.0,12.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,,,,,,,,
+Rule: DiscrepancyPct > 35%,DiscrepancyPct,,brief-style ratio rule,11.0,65.0,1.0,523.0,76.0,0.14473684210526316,0.9166666666666666,0.25,0.42482011281019766,0.9546485260770975,0.5,,,,,,,,,,,
+Isolation Forest,core (2 per-item features),0.02,mean of 10 seeds,12.0,0.0,0.0,588.0,12.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.233641528945917e-17,0.0
+Isolation Forest,extended (6 features),0.02,mean of 10 seeds,12.0,0.0,0.0,588.0,12.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Isolation Forest,core (2 per-item features),0.01,sensitivity: contamination 0.01,6.0,0.0,6.0,588.0,6.0,1.0,0.5,0.6666666666666667,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.1702778228589004e-16,0.0,5.233641528945917e-17,0.0
+Isolation Forest,core (2 per-item features),0.05,sensitivity: contamination 0.05,12.0,0.0,0.0,588.0,12.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.233641528945917e-17,0.0
+Local Outlier Factor,core (2 per-item features),0.02,"k=20, standardised",12.0,0.0,0.0,588.0,12.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,,,,,,,,

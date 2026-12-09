@@ -266,7 +266,7 @@ class TestPhase2Pipeline(unittest.TestCase):
             stratify=raw_stu["DefaultedWithin30Days"],
             random_state=42,
         )
-        for fs in ("full", "reduced"):
+        for fs in ("full", "reduced", "two_feature"):
             for inc_due in (True, False):
                 pipe = build_student_full_preprocessing_pipeline(
                     feature_set=fs, include_days_until_due=inc_due
@@ -276,6 +276,8 @@ class TestPhase2Pipeline(unittest.TestCase):
                 self.assertEqual(Xt_tr.shape[0], len(X_train))
                 self.assertEqual(Xt_te.shape[0], len(X_test))
                 self.assertEqual(Xt_tr.shape[1], Xt_te.shape[1])
+                if fs == "two_feature":
+                    self.assertEqual(Xt_tr.shape[1], 2)
                 self.assertFalse(np.isnan(Xt_tr).any())
                 self.assertFalse(np.isnan(Xt_te).any())
 
@@ -290,10 +292,10 @@ class TestPhase2Pipeline(unittest.TestCase):
         self.assertEqual(X_anom_ngn.shape[0], 600)
         self.assertFalse(np.isnan(X_anom_ngn).any())
 
-        # Clustering preprocessor includes HasMadePayment and add_indicator=True
+        # Clustering preprocessor includes HasMadePayment + add_indicator=True (without DepositRatio)
         clust_prep = build_student_clustering_preprocessor()
         X_clust = clust_prep.fit_transform(stu)
-        self.assertEqual(X_clust.shape, (350, 7))
+        self.assertEqual(X_clust.shape, (350, 6))
         self.assertFalse(np.isnan(X_clust).any())
 
 

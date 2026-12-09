@@ -1,0 +1,91 @@
+{
+  "artifact": "student_kmeans_cluster.joblib",
+  "model_version": "phase4-v1",
+  "created_utc": "2026-12-09T18:48:16+00:00",
+  "random_state": 42,
+  "libraries": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "xgboost": "3.2.0",
+    "prophet": "1.5.0"
+  },
+  "synthetic_data_notice": "Trained on Phase 1 synthetic demonstration data; scores describe the simulation, not real AICIC students, stock losses or sales.",
+  "task": "student_segmentation",
+  "features": [
+    "BalanceRatio",
+    "InstallmentsPaid",
+    "PreviousOverdueCount",
+    "AvgInstallmentAmount",
+    "DaysSinceLastPayment",
+    "HasMadePayment"
+  ],
+  "dropped_features": {
+    "DepositRatio": "exact complement of BalanceRatio (1 - BalanceRatio)"
+  },
+  "k": 3,
+  "k_selection": "most stable k (bootstrap ARI) among k=3..8 whose silhouette is within 0.05 of the best; k=2 is the brief's baseline",
+  "silhouette": 0.20788059321635818,
+  "structure_strength": "weak (no clear cluster structure)",
+  "cluster_names": {
+    "0": "High instalment size, low instalments paid",
+    "1": "High balance, low instalment size",
+    "2": "High instalments paid, low balance"
+  },
+  "cluster_profile": [
+    {
+      "cluster": 0,
+      "name": "High instalment size, low instalments paid",
+      "n_students": 69,
+      "BalanceRatio": 0.2581845026631983,
+      "InstallmentsPaid": 1.5072463768115942,
+      "PreviousOverdueCount": 1.1159420289855073,
+      "AvgInstallmentAmount": 74891.00724637682,
+      "DaysSinceLastPayment": 31.26086956521739,
+      "HasMadePayment": 1.0,
+      "cohort_n": 50,
+      "cohort_defaults": 23,
+      "cohort_default_rate": 0.46
+    },
+    {
+      "cluster": 1,
+      "name": "High balance, low instalment size",
+      "n_students": 163,
+      "BalanceRatio": 0.7510173598657648,
+      "InstallmentsPaid": 2.9877300613496933,
+      "PreviousOverdueCount": 1.0245398773006136,
+      "AvgInstallmentAmount": 13687.472903885482,
+      "DaysSinceLastPayment": 28.987730061349694,
+      "HasMadePayment": 1.0,
+      "cohort_n": 109,
+      "cohort_defaults": 55,
+      "cohort_default_rate": 0.5045871559633027
+    },
+    {
+      "cluster": 2,
+      "name": "High instalments paid, low balance",
+      "n_students": 118,
+      "BalanceRatio": 0.26242835252788643,
+      "InstallmentsPaid": 4.161016949152542,
+      "PreviousOverdueCount": 1.0932203389830508,
+      "AvgInstallmentAmount": 25325.406779661018,
+      "DaysSinceLastPayment": 32.059322033898304,
+      "HasMadePayment": 1.0,
+      "cohort_n": 75,
+      "cohort_defaults": 30,
+      "cohort_default_rate": 0.4
+    }
+  ],
+  "default_rate_across_clusters_test": {
+    "chi2": 1.95613368283093,
+    "p": 0.3760373364640844,
+    "note": "Do default rates differ across clusters (234 cohort)?"
+  },
+  "constant_features_in_this_dataset": [
+    "HasMadePayment"
+  ],
+  "label_use": "WillDefaultWithin30Days used only to profile clusters (234 cohort), never to fit them."
+}
