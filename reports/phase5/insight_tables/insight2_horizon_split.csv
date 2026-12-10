@@ -1,0 +1,3 @@
+group,students,defaults,default_rate,with_zero_balance
+Due within 30 days,234,108,0.46153846153846156,0
+Due after 30 days,116,0,0.0,0

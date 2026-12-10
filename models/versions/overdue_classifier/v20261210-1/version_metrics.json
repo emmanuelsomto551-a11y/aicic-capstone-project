@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "roc_auc_cv_mean": 0.6352436896436897,
+    "roc_auc_cv_sd": 0.070706500996082,
+    "n": 234,
+    "n_folds": 50
+  },
+  "note": "bootstrap: existing Phase 4 artifact"
+}

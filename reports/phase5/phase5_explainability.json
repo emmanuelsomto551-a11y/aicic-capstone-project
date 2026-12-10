@@ -1,0 +1,260 @@
+{
+  "synthetic_data_notice": "All results describe the Phase 1 synthetic demonstration data, not real AICIC students, stock or sales.",
+  "coef_deployed": [
+    {
+      "feature": "num__PreviousOverdueCount",
+      "coef": 0.47223566992743826,
+      "odds_ratio_per_1sd": 1.6035752536622074,
+      "abs_coef": 0.47223566992743826
+    },
+    {
+      "feature": "num__BalanceRatio",
+      "coef": 0.22495341438223115,
+      "odds_ratio_per_1sd": 1.2522643773233713,
+      "abs_coef": 0.22495341438223115
+    }
+  ],
+  "coef_logreg_full": [
+    {
+      "feature": "PreviousOverdueCount",
+      "coef": 0.49050169448636083,
+      "odds_ratio_per_1sd": 1.6331353494621255,
+      "abs_coef": 0.49050169448636083
+    },
+    {
+      "feature": "BalanceRatio",
+      "coef": 0.4145632351787734,
+      "odds_ratio_per_1sd": 1.5137094612485305,
+      "abs_coef": 0.4145632351787734
+    },
+    {
+      "feature": "Course_Cybersecurity",
+      "coef": -0.3579867382936383,
+      "odds_ratio_per_1sd": 0.699082345969846,
+      "abs_coef": 0.3579867382936383
+    },
+    {
+      "feature": "AvgInstallmentAmount",
+      "coef": 0.30758441306203677,
+      "odds_ratio_per_1sd": 1.3601356168684349,
+      "abs_coef": 0.30758441306203677
+    },
+    {
+      "feature": "Course_UI/UX Design",
+      "coef": 0.22897865879830653,
+      "odds_ratio_per_1sd": 1.2573152061061112,
+      "abs_coef": 0.22897865879830653
+    },
+    {
+      "feature": "Course_Web Development",
+      "coef": 0.18910154687803235,
+      "odds_ratio_per_1sd": 1.2081636314988917,
+      "abs_coef": 0.18910154687803235
+    },
+    {
+      "feature": "TotalFee",
+      "coef": -0.18441219879573187,
+      "odds_ratio_per_1sd": 0.831592951556709,
+      "abs_coef": 0.18441219879573187
+    },
+    {
+      "feature": "Course_Data Analytics",
+      "coef": 0.15247054307747931,
+      "odds_ratio_per_1sd": 1.1647081528714764,
+      "abs_coef": 0.15247054307747931
+    },
+    {
+      "feature": "Course_AI & Machine Learning",
+      "coef": -0.13731412802420254,
+      "odds_ratio_per_1sd": 0.8716963588647549,
+      "abs_coef": 0.13731412802420254
+    },
+    {
+      "feature": "InstallmentsPaid",
+      "coef": 0.10598860725204533,
+      "odds_ratio_per_1sd": 1.1118092098722754,
+      "abs_coef": 0.10598860725204533
+    },
+    {
+      "feature": "Course_Software Engineering",
+      "coef": -0.074145984308822,
+      "odds_ratio_per_1sd": 0.9285361322411132,
+      "abs_coef": 0.074145984308822
+    },
+    {
+      "feature": "DaysSinceLastPayment",
+      "coef": -0.04790903597578549,
+      "odds_ratio_per_1sd": 0.9532204919058423,
+      "abs_coef": 0.04790903597578549
+    },
+    {
+      "feature": "HasMadePayment",
+      "coef": 0.0,
+      "odds_ratio_per_1sd": 1.0,
+      "abs_coef": 0.0
+    }
+  ],
+  "rf_impurity": [
+    {
+      "feature": "AvgInstallmentAmount",
+      "importance": 0.22386121624192426
+    },
+    {
+      "feature": "BalanceRatio",
+      "importance": 0.18115190205779885
+    },
+    {
+      "feature": "DaysSinceLastPayment",
+      "importance": 0.17663716200809243
+    },
+    {
+      "feature": "PreviousOverdueCount",
+      "importance": 0.15374882460449457
+    },
+    {
+      "feature": "TotalFee",
+      "importance": 0.08231989302596775
+    },
+    {
+      "feature": "InstallmentsPaid",
+      "importance": 0.07492073423646047
+    },
+    {
+      "feature": "Course_Web Development",
+      "importance": 0.02507981215586327
+    },
+    {
+      "feature": "Course_Software Engineering",
+      "importance": 0.0239794847056588
+    },
+    {
+      "feature": "Course_UI/UX Design",
+      "importance": 0.016546409923020387
+    },
+    {
+      "feature": "Course_Cybersecurity",
+      "importance": 0.016325790551965414
+    },
+    {
+      "feature": "Course_AI & Machine Learning",
+      "importance": 0.014222851735587606
+    },
+    {
+      "feature": "Course_Data Analytics",
+      "importance": 0.011205918753166202
+    },
+    {
+      "feature": "HasMadePayment",
+      "importance": 0.0
+    }
+  ],
+  "perm_deployed": [
+    {
+      "group": "PreviousOverdueCount",
+      "mean_auc_drop": 0.10797702297702295,
+      "sd": 0.09937003907582075
+    },
+    {
+      "group": "Balance ratio (TotalFee + DepositPaid)",
+      "mean_auc_drop": 0.016081385281385283,
+      "sd": 0.05179527022290687
+    },
+    {
+      "group": "InstallmentsPaid",
+      "mean_auc_drop": 0.0,
+      "sd": 0.0
+    },
+    {
+      "group": "Course",
+      "mean_auc_drop": 0.0,
+      "sd": 0.0
+    },
+    {
+      "group": "Dates (DueDate, LastPaymentDate)",
+      "mean_auc_drop": 0.0,
+      "sd": 0.0
+    }
+  ],
+  "perm_rf": [
+    {
+      "group": "PreviousOverdueCount",
+      "mean_auc_drop": 0.061319647019647004,
+      "sd": 0.07084988561347891
+    },
+    {
+      "group": "Balance ratio (TotalFee + DepositPaid)",
+      "mean_auc_drop": 0.005233899433899427,
+      "sd": 0.08150118438691961
+    },
+    {
+      "group": "Course",
+      "mean_auc_drop": -0.0014748251748251883,
+      "sd": 0.04032516689802462
+    },
+    {
+      "group": "InstallmentsPaid",
+      "mean_auc_drop": -0.010410056610056619,
+      "sd": 0.06106006687339898
+    },
+    {
+      "group": "Dates (DueDate, LastPaymentDate)",
+      "mean_auc_drop": -0.021178388278388294,
+      "sd": 0.03531427960194073
+    }
+  ],
+  "perm_logreg_full": [
+    {
+      "group": "PreviousOverdueCount",
+      "mean_auc_drop": 0.08498981018981018,
+      "sd": 0.08923514997440744
+    },
+    {
+      "group": "Balance ratio (TotalFee + DepositPaid)",
+      "mean_auc_drop": 0.005159174159174158,
+      "sd": 0.046161042622558865
+    },
+    {
+      "group": "Dates (DueDate, LastPaymentDate)",
+      "mean_auc_drop": -0.00852084582084582,
+      "sd": 0.02195036379236029
+    },
+    {
+      "group": "InstallmentsPaid",
+      "mean_auc_drop": -0.015933999333999336,
+      "sd": 0.039677644275008535
+    },
+    {
+      "group": "Course",
+      "mean_auc_drop": -0.020152947052947057,
+      "sd": 0.05546928414820242
+    }
+  ],
+  "generator_weights": {
+    "prev_overdue": 0.1397546455283171,
+    "balance_ratio": 0.10198618385622404,
+    "ratio_prev_to_balance": 1.3703291979758503
+  },
+  "generator_checks": [
+    {
+      "claim": "PreviousOverdueCount and the balance ratio are the top two groups",
+      "holds": true,
+      "detail": "top two by permutation drop: ['PreviousOverdueCount', 'Balance ratio (TotalFee + DepositPaid)']"
+    },
+    {
+      "claim": "Course is indistinguishable from zero (|mean drop| < 1 SD)",
+      "holds": true,
+      "detail": "mean drop -0.0015, SD 0.0403"
+    },
+    {
+      "claim": "InstallmentsPaid is indistinguishable from zero (|mean drop| < 1 SD)",
+      "holds": true,
+      "detail": "mean drop -0.0104, SD 0.0611"
+    },
+    {
+      "claim": "Deployed logistic coefficient is larger for prior overdues than for balance ratio",
+      "holds": true,
+      "detail": "coef prev=+0.4722, balance=+0.2250; generator-implied weight ratio (prev/balance, standardised) = 1.37; model ratio = 2.10"
+    }
+  ],
+  "n_cohort": 234
+}

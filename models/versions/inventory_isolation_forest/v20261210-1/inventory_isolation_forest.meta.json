@@ -1,0 +1,81 @@
+{
+  "artifact": "inventory_isolation_forest.joblib",
+  "model_version": "phase4-v1",
+  "created_utc": "2026-12-09T18:47:56+00:00",
+  "random_state": 42,
+  "libraries": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "xgboost": "3.2.0",
+    "prophet": "1.5.0"
+  },
+  "synthetic_data_notice": "Trained on Phase 1 synthetic demonstration data; scores describe the simulation, not real AICIC students, stock losses or sales.",
+  "task": "inventory_anomaly_detection",
+  "granularity": "item-day (600 rows = 120 days x 5 items)",
+  "feature_names": [
+    "UnaccountedRobustZ",
+    "UnaccountedCostSignedLog"
+  ],
+  "contamination": 0.02,
+  "contamination_note": "0.02 = 12/600, known only because the anomalies were injected by our own generator.",
+  "evaluation_labels": "SyntheticAnomaly used ONLY to score the detector, never as an input.",
+  "item_stats": {
+    "ITM-01": {
+      "median_unaccounted": 2.0,
+      "robust_scale": 1.4826,
+      "median_used": 732.0
+    },
+    "ITM-02": {
+      "median_unaccounted": 2.0,
+      "robust_scale": 1.4826,
+      "median_used": 10.0
+    },
+    "ITM-03": {
+      "median_unaccounted": 1.0,
+      "robust_scale": 1.4826,
+      "median_used": 8.0
+    },
+    "ITM-04": {
+      "median_unaccounted": 2.0,
+      "robust_scale": 1.4826,
+      "median_used": 18.0
+    },
+    "ITM-05": {
+      "median_unaccounted": 2.0,
+      "robust_scale": 1.4826,
+      "median_used": 29.5
+    }
+  },
+  "flag_threshold": 0.5719476300084585,
+  "final_model_metrics_vs_synthetic_labels": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "tn": 588,
+    "n_flagged": 12,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "pr_auc": 1.0,
+    "roc_auc": 1.0,
+    "precision_at_k": 1.0
+  },
+  "rule_baseline_metrics": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "tn": 588,
+    "n_flagged": 12,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "pr_auc": 1.0,
+    "roc_auc": 1.0,
+    "precision_at_k": 1.0
+  },
+  "flag_meaning": "A flag means 'check this item-day', not proof of theft or fraud."
+}

@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "models": {
+    "overdue_classifier": {
+      "task": "student",
+      "artifact": "overdue_classifier_pipeline.joblib",
+      "primary_metric": "roc_auc_cv_mean",
+      "higher_is_better": true,
+      "margin": 0.02,
+      "margin_type": "absolute",
+      "active_version": "v20261210-2",
+      "versions": [
+        {
+          "version": "v20261210-1",
+          "created_at": "2026-12-10T04:04:12.021884+00:00",
+          "status": "archived",
+          "origin": "bootstrap (Phase 4 artifact)",
+          "metrics": {
+            "roc_auc_cv_mean": 0.6352436896436897,
+            "roc_auc_cv_sd": 0.070706500996082,
+            "n": 234,
+            "n_folds": 50
+          },
+          "data_fingerprint": "e09288f81aebbc46",
+          "libraries": {
+            "scikit-learn": "1.9.1",
+            "pandas": "3.1.1",
+            "numpy": "2.4.6",
+            "scipy": "1.17.1",
+            "joblib": "1.6.0",
+            "prophet": "1.5.0",
+            "xgboost": "3.2.0",
+            "matplotlib": "3.11.2"
+          },
+          "path": "versions/overdue_classifier/v20261210-1"
+        },
+        {
+          "version": "v20261210-2",
+          "created_at": "2026-12-10T04:17:24.798307+00:00",
+          "status": "active",
+          "origin": "retrain",
+          "metrics": {
+            "roc_auc_cv_mean": 0.6352436896436897,
+            "roc_auc_cv_sd": 0.070706500996082,
+            "n": 234,
+            "n_folds": 50
+          },
+          "data_fingerprint": "e09288f81aebbc46",
+          "libraries": {
+            "scikit-learn": "1.9.1",
+            "pandas": "3.1.1",
+            "numpy": "2.4.6",
+            "scipy": "1.17.1",
+            "joblib": "1.6.0",
+            "prophet": "1.5.0",
+            "xgboost": "3.2.0",
+            "matplotlib": "3.11.2"
+          },
+          "path": "versions/overdue_classifier/v20261210-2",
+          "decision": "not worse than active by more than the margin: 0.6352 vs active 0.6352 (allowed drop 0.0200)"
+        }
+      ]
+    },
+    "inventory_isolation_forest": {
+      "task": "anomaly",
+      "artifact": "inventory_isolation_forest.joblib",
+      "primary_metric": "precision_at_k",
+      "higher_is_better": true,
+      "margin": 0.1,
+      "margin_type": "absolute",
+      "active_version": "v20261210-2",
+      "versions": [
+        {
+          "version": "v20261210-1",
+          "created_at": "2026-12-10T04:04:12.581731+00:00",
+          "status": "archived",
+          "origin": "bootstrap (Phase 4 artifact)",
+          "metrics": {
+            "precision_at_k": 1.0,
+            "k": 12,
+            "n_flagged": 12,
+            "flag_precision": 1.0,
+            "flag_recall": 1.0
+          },
+          "data_fingerprint": "e09288f81aebbc46",
+          "libraries": {
+            "scikit-learn": "1.9.1",
+            "pandas": "3.1.1",
+            "numpy": "2.4.6",
+            "scipy": "1.17.1",
+            "joblib": "1.6.0",
+            "prophet": "1.5.0",
+            "xgboost": "3.2.0",
+            "matplotlib": "3.11.2"
+          },
+          "path": "versions/inventory_isolation_forest/v20261210-1"
+        },
+        {
+          "version": "v20261210-2",
+          "created_at": "2026-12-10T04:17:25.737148+00:00",
+          "status": "active",
+          "origin": "retrain",
+          "metrics": {
+            "precision_at_k": 1.0,
+            "k": 12,
+            "n_flagged": 12,
+            "flag_precision": 1.0,
+            "flag_recall": 1.0
+          },
+          "data_fingerprint": "e09288f81aebbc46",
+          "libraries": {
+            "scikit-learn": "1.9.1",
+            "pandas": "3.1.1",
+            "numpy": "2.4.6",
+            "scipy": "1.17.1",
+            "joblib": "1.6.0",
+            "prophet": "1.5.0",
+            "xgboost": "3.2.0",
+            "matplotlib": "3.11.2"
+          },
+          "path": "versions/inventory_isolation_forest/v20261210-2",
+          "decision": "not worse than active by more than the margin: 1.0000 vs active 1.0000 (allowed drop 0.1000)"
+        }
+      ]
+    },
+    "sales_forecaster": {
+      "task": "forecast",
+      "artifact": "sales_forecaster_prophet.joblib",
+      "primary_metric": "mae_ngn",
+      "higher_is_better": false,
+      "margin": 0.05,
+      "margin_type": "relative",
+      "active_version": "v20261210-2",
+      "versions": [
+        {
+          "version": "v20261210-1",
+          "created_at": "2026-12-10T04:04:13.482399+00:00",
+          "status": "archived",
+          "origin": "bootstrap (Phase 4 artifact)",
+          "metrics": {
+            "mae_ngn": 11067.094167496776,
+            "evaluated_method": "global_mean",
+            "default_method": "global_mean"
+          },
+          "data_fingerprint": "e09288f81aebbc46",
+          "libraries": {
+            "scikit-learn": "1.9.1",
+            "pandas": "3.1.1",
+            "numpy": "2.4.6",
+            "scipy": "1.17.1",
+            "joblib": "1.6.0",
+            "prophet": "1.5.0",
+            "xgboost": "3.2.0",
+            "matplotlib": "3.11.2"
+          },
+          "path": "versions/sales_forecaster/v20261210-1"
+        },
+        {
+          "version": "v20261210-2",
+          "created_at": "2026-12-10T04:17:25.957101+00:00",
+          "status": "active",
+          "origin": "retrain",
+          "metrics": {
+            "mae_ngn": 11067.094167496776,
+            "evaluated_method": "global_mean",
+            "default_method": "global_mean"
+          },
+          "data_fingerprint": "e09288f81aebbc46",
+          "libraries": {
+            "scikit-learn": "1.9.1",
+            "pandas": "3.1.1",
+            "numpy": "2.4.6",
+            "scipy": "1.17.1",
+            "joblib": "1.6.0",
+            "prophet": "1.5.0",
+            "xgboost": "3.2.0",
+            "matplotlib": "3.11.2"
+          },
+          "path": "versions/sales_forecaster/v20261210-2",
+          "decision": "not worse than active by more than the margin: 11067.0942 vs active 11067.0942 (allowed rise 553.3547)"
+        }
+      ]
+    },
+    "student_kmeans_cluster": {
+      "task": "segment",
+      "artifact": "student_kmeans_cluster.joblib",
+      "primary_metric": "silhouette",
+      "higher_is_better": true,
+      "margin": 0.02,
+      "margin_type": "absolute",
+      "active_version": "v20261210-2",
+      "versions": [
+        {
+          "version": "v20261210-1",
+          "created_at": "2026-12-10T04:04:14.531648+00:00",
+          "status": "archived",
+          "origin": "bootstrap (Phase 4 artifact)",
+          "metrics": {
+            "silhouette": 0.20788059321635818,
+            "k": 3
+          },
+          "data_fingerprint": "e09288f81aebbc46",
+          "libraries": {
+            "scikit-learn": "1.9.1",
+            "pandas": "3.1.1",
+            "numpy": "2.4.6",
+            "scipy": "1.17.1",
+            "joblib": "1.6.0",
+            "prophet": "1.5.0",
+            "xgboost": "3.2.0",
+            "matplotlib": "3.11.2"
+          },
+          "path": "versions/student_kmeans_cluster/v20261210-1"
+        },
+        {
+          "version": "v20261210-2",
+          "created_at": "2026-12-10T04:17:26.195056+00:00",
+          "status": "active",
+          "origin": "retrain",
+          "metrics": {
+            "silhouette": 0.20788059321635818,
+            "k": 3
+          },
+          "data_fingerprint": "e09288f81aebbc46",
+          "libraries": {
+            "scikit-learn": "1.9.1",
+            "pandas": "3.1.1",
+            "numpy": "2.4.6",
+            "scipy": "1.17.1",
+            "joblib": "1.6.0",
+            "prophet": "1.5.0",
+            "xgboost": "3.2.0",
+            "matplotlib": "3.11.2"
+          },
+          "path": "versions/student_kmeans_cluster/v20261210-2",
+          "decision": "not worse than active by more than the margin: 0.2079 vs active 0.2079 (allowed drop 0.0200)"
+        }
+      ]
+    }
+  }
+}

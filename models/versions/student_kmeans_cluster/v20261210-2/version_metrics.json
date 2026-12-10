@@ -1,0 +1,7 @@
+{
+  "metrics": {
+    "silhouette": 0.20788059321635818,
+    "k": 3
+  },
+  "decision": "not worse than active by more than the margin: 0.2079 vs active 0.2079 (allowed drop 0.0200)"
+}

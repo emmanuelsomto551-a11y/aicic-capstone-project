@@ -1,0 +1,89 @@
+{
+  "run_at": "2026-12-10T04:17:17.177548+00:00",
+  "dry_run": false,
+  "quick": false,
+  "force": false,
+  "demonstration_note": "Demonstration on synthetic data.",
+  "decisions": {
+    "overdue_classifier": {
+      "promoted": true,
+      "would_promote": true,
+      "reason": "not worse than active by more than the margin: 0.6352 vs active 0.6352 (allowed drop 0.0200)",
+      "candidate_metrics": {
+        "roc_auc_cv_mean": 0.6352436896436897,
+        "roc_auc_cv_sd": 0.070706500996082,
+        "n": 234,
+        "n_folds": 50
+      },
+      "active_metrics": {
+        "roc_auc_cv_mean": 0.6352436896436897,
+        "roc_auc_cv_sd": 0.070706500996082,
+        "n": 234,
+        "n_folds": 50
+      },
+      "primary_metric": "roc_auc_cv_mean",
+      "margin": 0.02,
+      "margin_type": "absolute",
+      "version": "v20261210-2"
+    },
+    "inventory_isolation_forest": {
+      "promoted": true,
+      "would_promote": true,
+      "reason": "not worse than active by more than the margin: 1.0000 vs active 1.0000 (allowed drop 0.1000)",
+      "candidate_metrics": {
+        "precision_at_k": 1.0,
+        "k": 12,
+        "n_flagged": 12,
+        "flag_precision": 1.0,
+        "flag_recall": 1.0
+      },
+      "active_metrics": {
+        "precision_at_k": 1.0,
+        "k": 12,
+        "n_flagged": 12,
+        "flag_precision": 1.0,
+        "flag_recall": 1.0
+      },
+      "primary_metric": "precision_at_k",
+      "margin": 0.1,
+      "margin_type": "absolute",
+      "version": "v20261210-2"
+    },
+    "sales_forecaster": {
+      "promoted": true,
+      "would_promote": true,
+      "reason": "not worse than active by more than the margin: 11067.0942 vs active 11067.0942 (allowed rise 553.3547)",
+      "candidate_metrics": {
+        "mae_ngn": 11067.094167496776,
+        "evaluated_method": "global_mean",
+        "default_method": "global_mean"
+      },
+      "active_metrics": {
+        "mae_ngn": 11067.094167496776,
+        "evaluated_method": "global_mean",
+        "default_method": "global_mean"
+      },
+      "primary_metric": "mae_ngn",
+      "margin": 0.05,
+      "margin_type": "relative",
+      "version": "v20261210-2"
+    },
+    "student_kmeans_cluster": {
+      "promoted": true,
+      "would_promote": true,
+      "reason": "not worse than active by more than the margin: 0.2079 vs active 0.2079 (allowed drop 0.0200)",
+      "candidate_metrics": {
+        "silhouette": 0.20788059321635818,
+        "k": 3
+      },
+      "active_metrics": {
+        "silhouette": 0.20788059321635818,
+        "k": 3
+      },
+      "primary_metric": "silhouette",
+      "margin": 0.02,
+      "margin_type": "absolute",
+      "version": "v20261210-2"
+    }
+  }
+}

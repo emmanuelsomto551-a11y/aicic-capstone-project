@@ -1,0 +1,216 @@
+{
+  "phase": "Phase 5 - Explainability and business interpretation",
+  "synthetic_data_notice": "All results describe the Phase 1 synthetic demonstration data, not real AICIC students, stock or sales.",
+  "libraries": {
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "joblib": "1.6.0",
+    "prophet": "1.5.0",
+    "xgboost": "3.2.0",
+    "matplotlib": "3.11.2"
+  },
+  "explainability": {
+    "generator_checks": [
+      {
+        "claim": "PreviousOverdueCount and the balance ratio are the top two groups",
+        "holds": true,
+        "detail": "top two by permutation drop: ['PreviousOverdueCount', 'Balance ratio (TotalFee + DepositPaid)']"
+      },
+      {
+        "claim": "Course is indistinguishable from zero (|mean drop| < 1 SD)",
+        "holds": true,
+        "detail": "mean drop -0.0015, SD 0.0403"
+      },
+      {
+        "claim": "InstallmentsPaid is indistinguishable from zero (|mean drop| < 1 SD)",
+        "holds": true,
+        "detail": "mean drop -0.0104, SD 0.0611"
+      },
+      {
+        "claim": "Deployed logistic coefficient is larger for prior overdues than for balance ratio",
+        "holds": true,
+        "detail": "coef prev=+0.4722, balance=+0.2250; generator-implied weight ratio (prev/balance, standardised) = 1.37; model ratio = 2.10"
+      }
+    ],
+    "perm_rf": [
+      {
+        "group": "PreviousOverdueCount",
+        "mean_auc_drop": 0.061319647019647004,
+        "sd": 0.07084988561347891
+      },
+      {
+        "group": "Balance ratio (TotalFee + DepositPaid)",
+        "mean_auc_drop": 0.005233899433899427,
+        "sd": 0.08150118438691961
+      },
+      {
+        "group": "Course",
+        "mean_auc_drop": -0.0014748251748251883,
+        "sd": 0.04032516689802462
+      },
+      {
+        "group": "InstallmentsPaid",
+        "mean_auc_drop": -0.010410056610056619,
+        "sd": 0.06106006687339898
+      },
+      {
+        "group": "Dates (DueDate, LastPaymentDate)",
+        "mean_auc_drop": -0.021178388278388294,
+        "sd": 0.03531427960194073
+      }
+    ],
+    "coef_deployed": [
+      {
+        "feature": "num__PreviousOverdueCount",
+        "coef": 0.47223566992743826,
+        "odds_ratio_per_1sd": 1.6035752536622074,
+        "abs_coef": 0.47223566992743826
+      },
+      {
+        "feature": "num__BalanceRatio",
+        "coef": 0.22495341438223115,
+        "odds_ratio_per_1sd": 1.2522643773233713,
+        "abs_coef": 0.22495341438223115
+      }
+    ]
+  },
+  "anomaly_explanations": {
+    "synthetic_data_notice": "All results describe the Phase 1 synthetic demonstration data, not real AICIC students, stock or sales.",
+    "disclaimer": "An anomaly flag is a prompt for a human check, not proof of theft or misconduct.",
+    "n_item_days": 600,
+    "n_flagged": 12,
+    "estimated_loss_all_item_days_ngn": 180800.0,
+    "estimated_loss_flagged_ngn": 85360.0,
+    "flagged_share_of_loss": 0.4721238938053097,
+    "routine_loss_ngn": 95440.0,
+    "rule_flag_count": 12,
+    "flagged_also_rule_flagged": 12,
+    "evaluation_vs_planted_labels": {
+      "n_item_days": 600,
+      "n_planted_anomalies": 12,
+      "n_flagged": 12,
+      "true_positives": 12,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "precision_at_k": 1.0,
+      "note": "SyntheticAnomaly used for evaluation only; it is not a model input."
+    }
+  },
+  "retrain": {
+    "run_at": "2026-12-10T04:17:17.177548+00:00",
+    "dry_run": false,
+    "quick": false,
+    "force": false,
+    "demonstration_note": "Demonstration on synthetic data.",
+    "decisions": {
+      "overdue_classifier": {
+        "promoted": true,
+        "would_promote": true,
+        "reason": "not worse than active by more than the margin: 0.6352 vs active 0.6352 (allowed drop 0.0200)",
+        "candidate_metrics": {
+          "roc_auc_cv_mean": 0.6352436896436897,
+          "roc_auc_cv_sd": 0.070706500996082,
+          "n": 234,
+          "n_folds": 50
+        },
+        "active_metrics": {
+          "roc_auc_cv_mean": 0.6352436896436897,
+          "roc_auc_cv_sd": 0.070706500996082,
+          "n": 234,
+          "n_folds": 50
+        },
+        "primary_metric": "roc_auc_cv_mean",
+        "margin": 0.02,
+        "margin_type": "absolute",
+        "version": "v20261210-2"
+      },
+      "inventory_isolation_forest": {
+        "promoted": true,
+        "would_promote": true,
+        "reason": "not worse than active by more than the margin: 1.0000 vs active 1.0000 (allowed drop 0.1000)",
+        "candidate_metrics": {
+          "precision_at_k": 1.0,
+          "k": 12,
+          "n_flagged": 12,
+          "flag_precision": 1.0,
+          "flag_recall": 1.0
+        },
+        "active_metrics": {
+          "precision_at_k": 1.0,
+          "k": 12,
+          "n_flagged": 12,
+          "flag_precision": 1.0,
+          "flag_recall": 1.0
+        },
+        "primary_metric": "precision_at_k",
+        "margin": 0.1,
+        "margin_type": "absolute",
+        "version": "v20261210-2"
+      },
+      "sales_forecaster": {
+        "promoted": true,
+        "would_promote": true,
+        "reason": "not worse than active by more than the margin: 11067.0942 vs active 11067.0942 (allowed rise 553.3547)",
+        "candidate_metrics": {
+          "mae_ngn": 11067.094167496776,
+          "evaluated_method": "global_mean",
+          "default_method": "global_mean"
+        },
+        "active_metrics": {
+          "mae_ngn": 11067.094167496776,
+          "evaluated_method": "global_mean",
+          "default_method": "global_mean"
+        },
+        "primary_metric": "mae_ngn",
+        "margin": 0.05,
+        "margin_type": "relative",
+        "version": "v20261210-2"
+      },
+      "student_kmeans_cluster": {
+        "promoted": true,
+        "would_promote": true,
+        "reason": "not worse than active by more than the margin: 0.2079 vs active 0.2079 (allowed drop 0.0200)",
+        "candidate_metrics": {
+          "silhouette": 0.20788059321635818,
+          "k": 3
+        },
+        "active_metrics": {
+          "silhouette": 0.20788059321635818,
+          "k": 3
+        },
+        "primary_metric": "silhouette",
+        "margin": 0.02,
+        "margin_type": "absolute",
+        "version": "v20261210-2"
+      }
+    }
+  },
+  "retrain_from_cached_report": true,
+  "insights": [
+    {
+      "title": "Prior overdue history is the clearest default signal",
+      "observation": "In the 234 students due within 30 days, the default rate rises with prior overdue history: 34% (n = 103) with 0 prior overdues versus 64% (n = 11) with 4. The rank correlation is rho = 0.23 (p < 0.001)."
+    },
+    {
+      "title": "Default risk only exists inside the 30-day window",
+      "observation": "234 of 350 students are due within 30 days and carry all 108 recorded defaults (46% of that cohort). The other 116 students have 0 defaults. This is by definition: the target is 'default within 30 days', so it cannot occur for later due dates. 0 student(s) in the cohort have no balance and cannot default."
+    },
+    {
+      "title": "Unaccounted usage is split between a few spikes and a steady background",
+      "observation": "Across 600 item-days over 120 operating days, units used beyond recorded sales cost about NGN 180,800. 12 flagged item-days account for NGN 85,360 (47%); the remaining NGN 95,440 (about NGN 795 per day) is routine day-to-day variation spread over every item-day."
+    },
+    {
+      "title": "Cash share shows no link to stock discrepancies",
+      "observation": "Over 120 operating days, daily cash share of revenue averaged 50%. No relationship was detected (Spearman rho = 0.10, p = 0.274; high- versus low-cash days, Mann-Whitney p = 0.692). The 11 days with at least one flagged item had a mean cash share of 51% versus 50% on other days."
+    },
+    {
+      "title": "Revenue is flat across the week",
+      "observation": "Daily revenue averaged NGN 55,229 (SD NGN 12,205, coefficient of variation 22%) over 120 operating days. Weekday means do not differ significantly (Kruskal-Wallis p = 0.380). A weekly seasonal model has little to learn from a pattern like this."
+    }
+  ],
+  "seconds": 259.4
+}

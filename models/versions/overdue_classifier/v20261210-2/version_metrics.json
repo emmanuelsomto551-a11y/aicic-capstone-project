@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "roc_auc_cv_mean": 0.6352436896436897,
+    "roc_auc_cv_sd": 0.070706500996082,
+    "n": 234,
+    "n_folds": 50
+  },
+  "decision": "not worse than active by more than the margin: 0.6352 vs active 0.6352 (allowed drop 0.0200)"
+}

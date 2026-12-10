@@ -163,6 +163,16 @@ class StudentFeatureTransformer(BaseEstimator, TransformerMixin):
             return out[num_cols]
         return out[num_cols + STUDENT_CATEGORICAL_FEATURES]
 
+    def get_feature_names_out(self, input_features=None) -> np.ndarray:
+        """Return output column names for Scikit-Learn Pipeline introspection."""
+        num_cols = get_student_numeric_features(
+            feature_set=self.feature_set,
+            include_days_until_due=self.include_days_until_due,
+        )
+        if self.feature_set == "two_feature":
+            return np.asarray(num_cols, dtype=object)
+        return np.asarray(num_cols + STUDENT_CATEGORICAL_FEATURES, dtype=object)
+
 
 def get_student_numeric_features(
     feature_set: str = "full",

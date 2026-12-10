@@ -1,7 +1,7 @@
 {
   "artifact": "sales_forecaster_prophet.joblib",
   "model_version": "phase4-v1",
-  "created_utc": "2026-12-09T18:48:11+00:00",
+  "created_utc": "2026-12-10T04:16:54+00:00",
   "random_state": 42,
   "libraries": {
     "python": "3.11.9",

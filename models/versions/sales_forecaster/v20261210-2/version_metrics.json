@@ -1,0 +1,8 @@
+{
+  "metrics": {
+    "mae_ngn": 11067.094167496776,
+    "evaluated_method": "global_mean",
+    "default_method": "global_mean"
+  },
+  "decision": "not worse than active by more than the margin: 11067.0942 vs active 11067.0942 (allowed rise 553.3547)"
+}

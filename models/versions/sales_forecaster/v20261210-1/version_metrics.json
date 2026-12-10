@@ -1,0 +1,8 @@
+{
+  "metrics": {
+    "mae_ngn": 11067.094167496776,
+    "evaluated_method": "global_mean",
+    "default_method": "global_mean"
+  },
+  "note": "bootstrap: existing Phase 4 artifact"
+}

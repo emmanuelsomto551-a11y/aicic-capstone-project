@@ -1,0 +1,10 @@
+{
+  "metrics": {
+    "precision_at_k": 1.0,
+    "k": 12,
+    "n_flagged": 12,
+    "flag_precision": 1.0,
+    "flag_recall": 1.0
+  },
+  "decision": "not worse than active by more than the margin: 1.0000 vs active 1.0000 (allowed drop 0.1000)"
+}

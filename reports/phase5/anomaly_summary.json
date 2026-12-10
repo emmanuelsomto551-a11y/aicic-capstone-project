@@ -1,0 +1,24 @@
+{
+  "synthetic_data_notice": "All results describe the Phase 1 synthetic demonstration data, not real AICIC students, stock or sales.",
+  "disclaimer": "An anomaly flag is a prompt for a human check, not proof of theft or misconduct.",
+  "n_item_days": 600,
+  "n_flagged": 12,
+  "estimated_loss_all_item_days_ngn": 180800.0,
+  "estimated_loss_flagged_ngn": 85360.0,
+  "flagged_share_of_loss": 0.4721238938053097,
+  "routine_loss_ngn": 95440.0,
+  "rule_flag_count": 12,
+  "flagged_also_rule_flagged": 12,
+  "evaluation_vs_planted_labels": {
+    "n_item_days": 600,
+    "n_planted_anomalies": 12,
+    "n_flagged": 12,
+    "true_positives": 12,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "precision_at_k": 1.0,
+    "note": "SyntheticAnomaly used for evaluation only; it is not a model input."
+  }
+}

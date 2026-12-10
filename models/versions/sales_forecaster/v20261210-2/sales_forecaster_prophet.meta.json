@@ -1,0 +1,106 @@
+{
+  "artifact": "sales_forecaster_prophet.joblib",
+  "model_version": "phase4-v1",
+  "created_utc": "2026-12-10T04:16:54+00:00",
+  "random_state": 42,
+  "libraries": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "xgboost": "3.2.0",
+    "prophet": "1.5.0"
+  },
+  "synthetic_data_notice": "Trained on Phase 1 synthetic demonstration data; scores describe the simulation, not real AICIC students, stock losses or sales.",
+  "task": "demand_forecasting",
+  "target": "daily_revenue_ngn",
+  "validation": "expanding window: initial 64 operating days, horizon 14, step 14 (4 folds)",
+  "default_method": "global_mean",
+  "best_by_backtest_mae": "global_mean",
+  "prophet_included": true,
+  "prophet_weekly_effects_pct_of_mean": {
+    "Mon": 1.2118193281482004,
+    "Tue": 2.2112306392563794,
+    "Wed": 3.5085485598604214,
+    "Thu": -6.430542477771384,
+    "Fri": 6.159466198740553,
+    "Sat": -1.8858809091899589
+  },
+  "note": "Phase 3: weekday revenue differences were not significant (Kruskal p=0.38); baselines can be competitive.",
+  "backtest_summary": [
+    {
+      "model": "global_mean",
+      "mae_mean": 11067.09416749678,
+      "mae_std": 3144.9744236603515,
+      "rmse_mean": 13405.203653720942,
+      "rmse_std": 3629.6168905772897,
+      "folds": 4,
+      "mae_vs_global_mean": 1.0
+    },
+    {
+      "model": "moving_average_6",
+      "mae_mean": 11590.297619047618,
+      "mae_std": 4284.4788579787755,
+      "rmse_mean": 14731.92554850364,
+      "rmse_std": 4657.558854665461,
+      "folds": 4,
+      "mae_vs_global_mean": 1.0472755940838967
+    },
+    {
+      "model": "prophet",
+      "mae_mean": 11882.711121068032,
+      "mae_std": 2900.2866191921453,
+      "rmse_mean": 14582.623896475536,
+      "rmse_std": 3747.1803852246426,
+      "folds": 4,
+      "mae_vs_global_mean": 1.07369748022626
+    },
+    {
+      "model": "rf_calendar_lag",
+      "mae_mean": 11890.81228190868,
+      "mae_std": 3036.3285889872145,
+      "rmse_mean": 13900.215301735368,
+      "rmse_std": 4112.940209277728,
+      "folds": 4,
+      "mae_vs_global_mean": 1.0744294845553133
+    },
+    {
+      "model": "linear_calendar",
+      "mae_mean": 11905.923544798874,
+      "mae_std": 2906.8427986715374,
+      "rmse_mean": 14600.965090893053,
+      "rmse_std": 3766.1412894670307,
+      "folds": 4,
+      "mae_vs_global_mean": 1.0757949073719526
+    },
+    {
+      "model": "rf_calendar",
+      "mae_mean": 12103.362882138477,
+      "mae_std": 3138.8495726131123,
+      "rmse_mean": 15019.248853692607,
+      "rmse_std": 3188.1188149010945,
+      "folds": 4,
+      "mae_vs_global_mean": 1.093635122188184
+    },
+    {
+      "model": "last_value",
+      "mae_mean": 13625.17857142857,
+      "mae_std": 3517.7797852263197,
+      "rmse_mean": 15910.617693344962,
+      "rmse_std": 4446.942230631815,
+      "folds": 4,
+      "mae_vs_global_mean": 1.2311432762038559
+    },
+    {
+      "model": "seasonal_naive",
+      "mae_mean": 17966.25,
+      "mae_std": 6442.476004326794,
+      "rmse_mean": 21909.998020659987,
+      "rmse_std": 6114.103051341567,
+      "folds": 4,
+      "mae_vs_global_mean": 1.6233936142664729
+    }
+  ]
+}
