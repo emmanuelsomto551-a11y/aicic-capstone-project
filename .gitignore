@@ -17,6 +17,11 @@ __pycache__/
 .env.*
 !.env.example
 
+# SQLite databases (Phase 6)
+data/*.db
+data/*.db-journal
+*.sqlite3
+
 # Operating system files
 .DS_Store
 Thumbs.db
