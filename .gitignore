@@ -27,3 +27,5 @@ data/*.db-journal
 Thumbs.db
 
 *.log
+
+reports/_report_figs/
